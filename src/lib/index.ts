@@ -1,17 +1,3 @@
-type Sighting = {
-  shape: string;
-  encounterDuration: number;
-  excerpt: string;
-  latitude: number;
-  longitude: number;
-  sighted: Date;
-  documented: Date;
-};
-
-type Sightings = {
-  country: {
-    state: {
-      city: Sighting[];
-    }[];
-  }[];
-};
+export function todo(msg?: string): never {
+  throw new Error(`not yet implemented${msg !== undefined ? ": " + msg : ""}`);
+}
