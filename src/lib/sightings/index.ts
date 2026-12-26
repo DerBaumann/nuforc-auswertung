@@ -1,5 +1,4 @@
 import { readFileSync } from "fs";
-import { todo } from "..";
 import path from "path";
 
 export type Sighting = {
@@ -15,28 +14,8 @@ export type Sighting = {
   documented: Date;
 };
 
-// export type Sighting = {
-//   shape: string;
-//   encounterDuration: number;
-//   excerpt: string;
-//   latitude: number;
-//   longitude: number;
-//   sighted: Date;
-//   documented: Date;
-// };
-
-export type Sightings = Record<
-  string,
-  Record<string, Record<string, Sighting>>
->;
-
-// export type Sightings = {
-//   country: {
-//     state: {
-//       city: Sighting[];
-//     }[];
-//   }[];
-// };
+// Map<country, Map<state, Map<city, Sighting>>>
+export type Sightings = Map<string, Map<string, Map<string, Sighting[]>>>;
 
 const loadCsv = (path: string): string[][] =>
   readFileSync(path)
@@ -45,10 +24,11 @@ const loadCsv = (path: string): string[][] =>
     .split(/\r?\n/)
     .map((line) => line.split(","));
 
-export function loadSightings(): Sighting[] {
+export function loadSightings(): Sightings {
   const filePath = path.join(process.cwd(), "data", "ufo_sightings.csv");
   const data = loadCsv(filePath);
 
+  // eslint-disable-next-line prefer-const
   let rawSightings: Sighting[] = [];
   for (const row of data.slice(1)) {
     rawSightings.push({
@@ -75,9 +55,16 @@ export function loadSightings(): Sighting[] {
     });
   }
 
-  // for (const row of rawSightings) {
-  // }
+  // eslint-disable-next-line prefer-const
+  let sightings: Sightings = new Map();
 
-  return rawSightings;
-  // todo();
+  for (const row of rawSightings) {
+    sightings
+      .getOrInsert(row.country, new Map())
+      .getOrInsert(row.state, new Map())
+      .getOrInsert(row.city, [])
+      .push(row);
+  }
+
+  return sightings;
 }
