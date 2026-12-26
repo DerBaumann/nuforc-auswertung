@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { loadSightings } from "@/lib/sightings";
 
 export default function Home() {
@@ -5,7 +6,83 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Hello, Next!</h1>
+      <header>
+        <h1>Nuforc Auswertung</h1>
+        <Button>Test</Button>
+      </header>
+
+      <section id="total">
+        <h2>Total Sightings: [TODO: Total]</h2>
+      </section>
+
+      <section id="top-countries">
+        <h2>Top 10 Countries ([TODO: Total] Countries)</h2>
+        <ul>
+          [TODO: Top 10 Countries]
+        </ul>
+      </section>
+
+      <section id="top-states">
+        <h2>Top 10 States ([TODO: Total] States)</h2>
+        <ul>
+          [TODO: Top 10 States]
+        </ul>
+      </section>
+
+      <section id="top-cities">
+        <h2>Top 10 Cities ([TODO: Total] Cities)</h2>
+        <ul>
+          [TODO: Top 10 Cities]
+        </ul>
+      </section>
+
+      <section id="longest-sightings">
+        <h2>Longest Sightings</h2>
+
+        <ul>
+          [TODO: Top 10 Sightings]
+        </ul>
+      </section>
+
+      <section id="shortest-sightings">
+        <h2>Shortest Sightings</h2>
+
+        <ul>
+          [TODO: Top 10 Sightings]
+        </ul>
+      </section>
+
+      <section id="newest-sightings">
+        <h2>Newest documented Sightings</h2>
+
+        <ul>
+          [TODO: Top 10 Sightings]
+        </ul>
+      </section>
+
+      <section id="oldest-sightings">
+        <h2>Oldest Sightings</h2>
+
+        <ul>
+          [TODO: Top 10 Sightings]
+        </ul>
+      </section>
+
+      <section id="newest-documented-sightings">
+        <h2>Newest documented Sightings</h2>
+
+        <ul>
+          [TODO: Top 10 Sightings]
+        </ul>
+      </section>
+
+      <section id="oldest-documented-sightings">
+        <h2>Oldest documented Sightings</h2>
+
+        <ul>
+          [TODO: Top 10 Sightings]
+        </ul>
+      </section>
     </main>
   );
 }
