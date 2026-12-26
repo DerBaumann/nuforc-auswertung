@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import { todo } from "..";
 import path from "path";
 
-export type RawSighting = {
+export type Sighting = {
   country: string;
   state: string;
   city: string;
@@ -15,23 +15,28 @@ export type RawSighting = {
   documented: Date;
 };
 
-export type Sighting = {
-  shape: string;
-  encounterDuration: number;
-  excerpt: string;
-  latitude: number;
-  longitude: number;
-  sighted: Date;
-  documented: Date;
-};
+// export type Sighting = {
+//   shape: string;
+//   encounterDuration: number;
+//   excerpt: string;
+//   latitude: number;
+//   longitude: number;
+//   sighted: Date;
+//   documented: Date;
+// };
 
-export type Sightings = {
-  country: {
-    state: {
-      city: Sighting[];
-    }[];
-  }[];
-};
+export type Sightings = Record<
+  string,
+  Record<string, Record<string, Sighting>>
+>;
+
+// export type Sightings = {
+//   country: {
+//     state: {
+//       city: Sighting[];
+//     }[];
+//   }[];
+// };
 
 const loadCsv = (path: string): string[][] =>
   readFileSync(path)
@@ -40,16 +45,12 @@ const loadCsv = (path: string): string[][] =>
     .split(/\r?\n/)
     .map((line) => line.split(","));
 
-export function loadSightings(): Sightings {
-  const filePath = path.join(
-    process.cwd(),
-    "data",
-    "ufo_sightings.example.csv",
-  );
+export function loadSightings(): Sighting[] {
+  const filePath = path.join(process.cwd(), "data", "ufo_sightings.csv");
   const data = loadCsv(filePath);
 
-  let rawSightings: RawSighting[] = [];
-  for (const row of data) {
+  let rawSightings: Sighting[] = [];
+  for (const row of data.slice(1)) {
     rawSightings.push({
       country: row[2],
       state: row[1],
@@ -74,5 +75,9 @@ export function loadSightings(): Sightings {
     });
   }
 
-  todo();
+  // for (const row of rawSightings) {
+  // }
+
+  return rawSightings;
+  // todo();
 }
