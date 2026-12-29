@@ -124,3 +124,35 @@ export function topStates(
       a.state.localeCompare(b.state),
   );
 }
+
+export function topCities(
+  sightings: Sightings,
+): { country: string; state: string; city: string; count: number }[] {
+  const cityCounts: {
+    country: string;
+    state: string;
+    city: string;
+    count: number;
+  }[] = [];
+
+  for (const [countryName, states] of sightings) {
+    for (const [stateName, cities] of states) {
+      for (const [cityName, citySightings] of cities) {
+        cityCounts.push({
+          country: countryName,
+          state: stateName,
+          city: cityName,
+          count: citySightings.length,
+        });
+      }
+    }
+  }
+
+  return cityCounts.sort(
+    (a, b) =>
+      b.count - a.count ||
+      a.country.localeCompare(b.country) ||
+      a.state.localeCompare(b.state) ||
+      a.city.localeCompare(b.city),
+  );
+}
