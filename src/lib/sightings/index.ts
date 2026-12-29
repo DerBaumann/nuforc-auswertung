@@ -81,3 +81,23 @@ export function totalSightings(sightings: Sightings): number {
   }
   return total;
 }
+
+export function topCountries(
+  sightings: Sightings,
+): { country: string; count: number }[] {
+  const countryCounts: { country: string; count: number }[] = [];
+
+  for (const [countryName, states] of sightings) {
+    let count = 0;
+    for (const cities of states.values()) {
+      for (const citySightings of cities.values()) {
+        count += citySightings.length;
+      }
+    }
+    countryCounts.push({ country: countryName, count });
+  }
+
+  return countryCounts.sort(
+    (a, b) => b.count - a.count || a.country.localeCompare(b.country),
+  );
+}
