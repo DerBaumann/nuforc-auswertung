@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { loadSightings } from "@/lib/sightings";
+import { loadSightings, totalSightings } from "@/lib/sightings";
 
 export default function Home() {
   const sightings = loadSightings();
@@ -12,7 +12,7 @@ export default function Home() {
       </header>
 
       <section id="total">
-        <h2>Total Sightings: [TODO: Total]</h2>
+        <h2>Total Sightings: {totalSightings(sightings)}</h2>
       </section>
 
       <section id="top-countries">

@@ -1,5 +1,6 @@
 import { readFileSync } from "fs";
 import path from "path";
+import { todo } from "..";
 
 export type Sighting = {
   country: string;
@@ -67,4 +68,16 @@ export function loadSightings(): Sightings {
   }
 
   return sightings;
+}
+
+export function totalSightings(sightings: Sightings): number {
+  let total = 0;
+  for (const country of sightings.values()) {
+    for (const state of country.values()) {
+      for (const city of state.values()) {
+        total += city.length;
+      }
+    }
+  }
+  return total;
 }
