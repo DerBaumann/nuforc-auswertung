@@ -101,3 +101,26 @@ export function topCountries(
     (a, b) => b.count - a.count || a.country.localeCompare(b.country),
   );
 }
+
+export function topStates(
+  sightings: Sightings,
+): { country: string; state: string; count: number }[] {
+  const stateCounts: { country: string; state: string; count: number }[] = [];
+
+  for (const [countryName, states] of sightings) {
+    for (const [stateName, cities] of states) {
+      let count = 0;
+      for (const citySightings of cities.values()) {
+        count += citySightings.length;
+      }
+      stateCounts.push({ country: countryName, state: stateName, count });
+    }
+  }
+
+  return stateCounts.sort(
+    (a, b) =>
+      b.count - a.count ||
+      a.country.localeCompare(b.country) ||
+      a.state.localeCompare(b.state),
+  );
+}

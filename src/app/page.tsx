@@ -1,5 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { loadSightings, topCountries, totalSightings } from "@/lib/sightings";
+import {
+  loadSightings,
+  topCountries,
+  topStates,
+  totalSightings,
+} from "@/lib/sightings";
 
 export default function Home() {
   const sightings = loadSightings();
@@ -27,9 +32,15 @@ export default function Home() {
       </section>
 
       <section id="top-states">
-        <h2>Top 10 States ([TODO: Total] States)</h2>
+        <h2>Top 10 States ({topStates(sightings).length} States)</h2>
         <ul>
-          [TODO: Top 10 States]
+          {topStates(sightings)
+            .slice(0, 10)
+            .map(({ country, state, count }) => (
+              <li key={`${country}-${state}`}>
+                {state}, {country}: {count}
+              </li>
+            ))}
         </ul>
       </section>
 
