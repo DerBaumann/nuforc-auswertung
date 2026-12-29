@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import {
+  longestSightings,
   loadSightings,
+  oldestDocumentedSightings,
+  oldestSightings,
+  newestDocumentedSightings,
+  newestSightings,
+  shortestSightings,
   topCountries,
   topCities,
   topStates,
@@ -62,7 +68,14 @@ export default function Home() {
         <h2>Longest Sightings</h2>
 
         <ul>
-          [TODO: Top 10 Sightings]
+          {longestSightings(sightings)
+            .slice(0, 10)
+            .map((sighting, index) => (
+              <li key={`${sighting.sighted.toISOString()}-${index}`}>
+                {sighting.encounterDuration}s: {sighting.city}, {sighting.state},{" "}
+                {sighting.country}
+              </li>
+            ))}
         </ul>
       </section>
 
@@ -70,15 +83,29 @@ export default function Home() {
         <h2>Shortest Sightings</h2>
 
         <ul>
-          [TODO: Top 10 Sightings]
+          {shortestSightings(sightings)
+            .slice(0, 10)
+            .map((sighting, index) => (
+              <li key={`${sighting.sighted.toISOString()}-${index}`}>
+                {sighting.encounterDuration}s: {sighting.city}, {sighting.state},{" "}
+                {sighting.country}
+              </li>
+            ))}
         </ul>
       </section>
 
       <section id="newest-sightings">
-        <h2>Newest documented Sightings</h2>
+        <h2>Newest Sightings</h2>
 
         <ul>
-          [TODO: Top 10 Sightings]
+          {newestSightings(sightings)
+            .slice(0, 10)
+            .map((sighting, index) => (
+              <li key={`${sighting.sighted.toISOString()}-${index}`}>
+                {sighting.sighted.toLocaleDateString()}: {sighting.city},{" "}
+                {sighting.state}, {sighting.country}
+              </li>
+            ))}
         </ul>
       </section>
 
@@ -86,7 +113,14 @@ export default function Home() {
         <h2>Oldest Sightings</h2>
 
         <ul>
-          [TODO: Top 10 Sightings]
+          {oldestSightings(sightings)
+            .slice(0, 10)
+            .map((sighting, index) => (
+              <li key={`${sighting.sighted.toISOString()}-${index}`}>
+                {sighting.sighted.toLocaleDateString()}: {sighting.city},{" "}
+                {sighting.state}, {sighting.country}
+              </li>
+            ))}
         </ul>
       </section>
 
@@ -94,7 +128,14 @@ export default function Home() {
         <h2>Newest documented Sightings</h2>
 
         <ul>
-          [TODO: Top 10 Sightings]
+          {newestDocumentedSightings(sightings)
+            .slice(0, 10)
+            .map((sighting, index) => (
+              <li key={`${sighting.documented.toISOString()}-${index}`}>
+                {sighting.documented.toLocaleDateString()}: {sighting.city},{" "}
+                {sighting.state}, {sighting.country}
+              </li>
+            ))}
         </ul>
       </section>
 
@@ -102,7 +143,14 @@ export default function Home() {
         <h2>Oldest documented Sightings</h2>
 
         <ul>
-          [TODO: Top 10 Sightings]
+          {oldestDocumentedSightings(sightings)
+            .slice(0, 10)
+            .map((sighting, index) => (
+              <li key={`${sighting.documented.toISOString()}-${index}`}>
+                {sighting.documented.toLocaleDateString()}: {sighting.city},{" "}
+                {sighting.state}, {sighting.country}
+              </li>
+            ))}
         </ul>
       </section>
     </main>
